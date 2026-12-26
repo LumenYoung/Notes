@@ -2,6 +2,32 @@
 
 // put your custom CSS here!
 
+:root {
+  --headerFont: "Philosopher", "LXGW WenKai Screen", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bodyFont: "Ysabeau", "LXGW WenKai Screen", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+// Responsive image sizing policy: keep landscape charts full-width while
+// capping tall portrait images cleanly on both desktop and mobile.
+article img {
+  display: block;
+  margin: 1.25rem auto;
+  max-width: 100%;
+  max-height: min(65vh, 520px);
+}
+
+article img:not([width]),
+article img[width="auto"] {
+  width: auto;
+  height: auto;
+}
+
+@media all and ($mobile) {
+  article img {
+    max-height: 460px;
+  }
+}
+
 // Experiment: clip the mobile left sidebar only while Explorer is collapsed,
 // so closed off-canvas content cannot peek out but the opened panel can still
 // extend across the viewport.
